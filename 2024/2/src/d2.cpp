@@ -61,7 +61,7 @@ void calcDiffs(repData_t& currRep)
 
 /**
  * Helper for part functions. Checks validity of a report struct.
- * To prevent single value set crash: assert(currRep.diffs.size() >= 2);
+ * Reports with a single value will cause a crash.
  * minmax_element(<start>, <end>): Returns a std::pair of the min and max values
  *      found in the range.
  */
