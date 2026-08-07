@@ -5,3 +5,5 @@
 ---
 
 [Day 1 - Distance between points in adjacent lists](./1/README.md)
+
+[Day 2 - Comparison of differences between integers.](./2/README.md)
