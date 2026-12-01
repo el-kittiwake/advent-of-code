@@ -1,0 +1,7 @@
+# Advent of Code 2026 - R
+
+[Calendar](https://adventofcode.com/2026)
+
+---
+
+[Day 1 - Product of 3 values based on frequency](./1/README.md)
