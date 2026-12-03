@@ -37,10 +37,11 @@ The file is read using `scan()` into a vector. If the given file cannot be found
 
 ## Solution for both parts
 
-The whole thing is a sequence of steps:
+The whole thing follows the sequence below:
 
 ```text
 ids -> table() -> sort(decreasing) -> head(n) -> names() -> as.numeric() -> prod()
+                                   OR tail(n) 
 ```
 
 The frequency table is created using `table()`. This table is fed into `sort()` which sorts the data by frequency in descending order `decreasing = TRUE`.
@@ -101,20 +102,26 @@ R was completely new to me today. Some things that I found notable:
 - `<-` is for assignment and `=` is for naming arguments.
 - A function returns the value of its last expression. `return` can be used for early exits.
 - Roxygen-style `#'` blocks are a nice way to document.
+- Helpers live in `helpers.R` and are loaded with `source()`, which is relative to the working directory, not to the script.
+- Style for this year: snake_case (to satisfy `lintr`) and 2-space indentation.
+
+### Language lessons learned
+
+- `stopifnot()` stops unless the expression is true, so the check is `file.exists(path) && !dir.exists(path)`. My first attempt had the negation on the wrong term, which could never be true.
 
 ### Things that caught me out
 
 - Stale session state: After renaming variables I got the old results while running against the example. I had missed updating one parameter so R used existing data, instead of raising "object not found". Running `Rscript` in a fresh terminal was a good way to check for this issue.
-- My first writeup of `hasTieAtCutoff()` had an `if` that computed `FALSE` and then threw it away, and a second `if` without an `else` that returned `NULL` when it was false. Early exits need `return()`, and the last expression is the return value.
+- My first writeup of `hasTieAtCutoff()` had an `if` that computed `FALSE` and then threw it away, and a second `if` without an `else` that returned `NULL` when it was false. Early exits need `return()`, and the last expression is the return value. A variable name can be the last expression.
 - When working on part 2 I ended up with the `topIds` variable holding the least common IDs. I should try to name my variables relating to their content, not the process that uses or creates them.
 - Under `Rscript` warnings print after the output of the top level call, so the results can appear before the warning. `immediate. = TRUE` can fix that if the order is important.
 - `source()` paths are relative to the working directory, not to the script. The relative path to `helpers.R` will break if I launch from another folder. This caught me out early on and will likely catch me out again!
 
 ### Other ideas
 
-During my work on this I came upon a few other ideas that may have worked for this puzzle and may be useful later.
+During working on this I came upon a few other ideas that may have worked for this puzzle and may be useful later.
 
-- `tabulate()`, the closest to building a C array of counts. It counts *positive integers* directly, with no strings or conversions needed:
+- `tabulate()`, the closest to building a C array of counts. It counts positive integers directly, with no strings or conversions needed:
 
 ```text
 counts  = tabulate(ids)                      # counts[i] = occurrences of ID i

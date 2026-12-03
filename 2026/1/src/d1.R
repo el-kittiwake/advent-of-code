@@ -78,10 +78,10 @@ main <- function() {
   }
 
   # Read file in argument 1 into ids as a vector.
-  ids <- readIds(args[1])
-  # stopifnot() Stops execution if any of the expressions within are false.
+  ids <- read_input(args[1])
+  # stopifnot() Stops execution unless the expression(s) are true.
   # Prints an error message indicating where the stop occurred.
-  stopifnot(!anyNA(ids), length(ids) > 0)
+  stopifnot("Invalid input data" = !anyNA(ids), length(ids) > 0)
   # table() Creates a frequency table from the given data.
   idFreqTable <- table(ids)
   # sort() Sorts the given data by its frequency
