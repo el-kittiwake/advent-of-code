@@ -26,10 +26,6 @@ parse_program <- function(prog_string) {
   colour_indexes <- match(codes, waypoint_codes)
   stopifnot("Program contains an unknown colour" = !anyNA(colour_indexes))
 
-  print(prog_string)
-  print(codes)
-  print(colour_indexes)
-
   colour_indexes
 }
 
@@ -47,10 +43,6 @@ total_distance <- function(colour_indexes) {
   # The "- 1 ... + 1" shifts the result from 0..5 to 1..6, so a gap of 0 (same
   # colour again) becomes a full lap of 6 instead of no move at all.
   corrected_diffs <- (diffs - 1) %% n_colours + 1
-
-
-  print(diffs)
-  print(corrected_diffs)
 
   sum(corrected_diffs)
 }
@@ -75,9 +67,6 @@ solve_two <- function(colour_indexes) {
   #   waypoint_rot from counts in the frequency table.
   waypoint_rot <- c(1, 6, 5, 4, 3, 2)
   rearranged_prog <- rep(waypoint_rot, times = counts[waypoint_rot])
-
-  print(counts)
-  print(rearranged_prog)
 
   total_distance(rearranged_prog)
 }

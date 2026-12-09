@@ -24,7 +24,8 @@ get_args <- function() {
   # Check if arguments are provided
   if (length(args) == 0) {
     script_name <- basename(sub("^--file=", "",
-                  grep("^--file=", commandArgs(), value = TRUE)))
+                                grep("^--file=", commandArgs(),
+                                     value = TRUE)))
     stop("No arguments provided\nUsage: Rscript ", script_name, " <input file>",
          call. = FALSE)
   }
