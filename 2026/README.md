@@ -9,3 +9,5 @@
 [Day 2 - Distance travelled by a robot along a path](./2/README.md)
 
 [Day 3 - Finding squares in a grid of trees](./3/README.md)
+
+[Day 4 - Cheapest pattern barcode printing](./4/README.md)
